@@ -1,0 +1,176 @@
+:root {
+    --bg-dark: #020617;
+    --bg-card: rgba(15, 23, 42, 0.6);
+    --accent-blue: #2563eb;
+    --accent-cyan: #38bdf8;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --success-green: #10b981;
+}
+
+body { 
+    background-color: var(--bg-dark); 
+    color: var(--text-main); 
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Efeito de brilho que segue o mouse */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(37, 99, 235, 0.12) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+
+/* Header */
+header { 
+    text-align: center; 
+    padding: 100px 20px 60px; /* Esse 100px garante que o título não fique colado no topo */
+    background: radial-gradient(circle at top, rgba(37, 99, 235, 0.05), transparent);
+}
+
+.badge-new {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-cyan);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+header h1 { 
+    font-size: clamp(1.8rem, 8vw, 4rem); /* Ajusta melhor o tamanho da fonte */
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 800;
+    /* ... mantenha o restante do gradiente ... */
+}
+
+header p { 
+    color: var(--text-dim); 
+    font-size: 1.2rem; 
+    max-width: 650px; 
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Container e Grid */
+.container { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 20px; 
+    width: 100%;
+}
+/* Cards Premium */
+.card { 
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    padding: 35px; 
+    border-radius: 24px; 
+    border: 1px solid var(--border-color);
+    transition: 0.4s all;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-blue);
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card h3 { font-size: 24px; margin: 15px 0 10px; }
+.card p { color: var(--text-dim); line-height: 1.6; font-size: 15px; }
+
+/* Botões */
+.btn-demo {
+    background: var(--accent-blue);
+    color: white;
+    text-decoration: none;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    display: block;
+    transition: 0.3s;
+}
+
+.btn-demo:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+.btn-zap {
+    text-align: center;
+    display: block;
+    padding: 14px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.btn-zap:hover { opacity: 1; color: var(--success-green); }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+
+.price-card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    position: relative;
+}
+
+.price-card.featured {
+    border: 2px solid var(--accent-blue);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.popular-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-blue);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.price { font-size: 48px; font-weight: 800; margin: 20px 0; }
+.price-detail { font-size: 14px; color: var(--text-dim); }
+
+.price-card ul { list-style: none; padding: 0; text-align: left; margin: 30px 0; }
+.price-card ul li { margin-bottom: 12px; color: var(--text-dim); display: flex; gap: 10px; }
+.price-card ul li::before { content: "→"; color: var(--accent-blue); }
+
+/* Suporte */
+.btn-suporte {
+    position: fixed; bottom: 30px; right: 30px;
+    background: white; color: black;
+    padding: 15px 25px; border-radius: 50px;
+    text-decoration: none; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
